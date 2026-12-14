@@ -1,0 +1,18 @@
+{
+  "project_info": {
+    "project_number": "412844151845",
+    "project_id": "vkdeskapp",
+    "storage_bucket": "vkdeskapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:412844151845:android:02a231d6ca40e0c9e8dbcc",
+        "android_client_info": {"package_name": "com.example.vk_desk"}
+      },
+      "api_key": [{"current_key": "AIzaSyCNDI-jH5QDXFbNaRccsD88t-uSZHrAOfQ"}],
+      "services": {"appinvite_service": {"other_platform_oauth_client": []}}
+    }
+  ],
+  "configuration_version": "1"
+}
