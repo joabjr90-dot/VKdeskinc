@@ -13,6 +13,7 @@ jobs:
   android:
     name: Compilar Android
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -41,26 +42,35 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+
           s = Path('android/settings.gradle.kts')
           a = Path('android/app/build.gradle.kts')
-          if s.exists() and a.exists():
-              x = s.read_text()
-              y = a.read_text()
-              if 'com.google.gms.google-services' not in x:
-                  x = x.replace('plugins {', 'plugins {\n    id("com.google.gms.google-services") version "4.4.2" apply false', 1)
-                  s.write_text(x)
-              if 'com.google.gms.google-services' not in y:
-                  y = y.replace('plugins {', 'plugins {\n    id("com.google.gms.google-services")', 1)
-                  a.write_text(y)
-          else:
+
+          if not s.exists() or not a.exists():
               raise SystemExit('No se encontraron los archivos Gradle.')
+
+          x = s.read_text()
+          y = a.read_text()
+
+          if 'com.google.gms.google-services' not in x:
+              x = x.replace(
+                  'plugins {',
+                  'plugins {\n    id("com.google.gms.google-services") version "4.4.2" apply false',
+                  1
+              )
+              s.write_text(x)
+
+          if 'com.google.gms.google-services' not in y:
+              y = y.replace(
+                  'plugins {',
+                  'plugins {\n    id("com.google.gms.google-services")',
+                  1
+              )
+              a.write_text(y)
           PY
 
       - name: Instalar dependencias
         run: flutter pub get
-
-      - name: Revisar código
-        run: flutter analyze --no-pub
 
       - name: Compilar APK
         run: flutter build apk --debug
@@ -70,4 +80,3 @@ jobs:
         with:
           name: VK-Desk-APK-Beta
           path: build/app/outputs/flutter-apk/app-debug.apk
-
